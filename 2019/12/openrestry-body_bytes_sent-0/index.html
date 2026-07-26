@@ -3,6 +3,7 @@
 <head>
 	<meta charset="utf-8" />
 	<meta http-equiv="X-UA-Compatible" content="IE=edge"><title>openrestry body_bytes_sent = 0 - 广阔天地大有作为</title><link rel="icon" type="image/png" href=/images/avatar-anime.png /><meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#f3ebdd">
 	
 	<meta itemprop="name" content="openrestry body_bytes_sent = 0">
 	<meta itemprop="description" content="这是服务从IDC迁移上阿里云过程中遇到的一个问题，虽然定位完成以后发现其实很简单，但也算一个典型的案例。服务是一个openrestry。
@@ -57,7 +58,7 @@
 至此，问题比较清楚了
 请求header的host是未备案的域名，连接被阿里云断了。 nginx在回包的时候，如果客户端把socket关闭了，就不需要返回包给客户端，body_bytes_sent自然就是0了。 其实这个问题也是客户端懒，如果客户端愿意去看看具体错误，一眼就能看出问题。">
 <link rel="stylesheet" type="text/css" media="screen" href="/css/normalize.css" />
-	<link rel="stylesheet" type="text/css" media="screen" href="/css/main.css" />
+	<link rel="stylesheet" type="text/css" media="screen" href="/css/main.css?v=8" />
 
         <link id="dark-scheme" rel="stylesheet" type="text/css" href="/css/dark.css" />
 

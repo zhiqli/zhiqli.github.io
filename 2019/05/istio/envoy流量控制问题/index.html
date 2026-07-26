@@ -3,6 +3,7 @@
 <head>
 	<meta charset="utf-8" />
 	<meta http-equiv="X-UA-Compatible" content="IE=edge"><title>istio/envoy流量控制问题 - 广阔天地大有作为</title><link rel="icon" type="image/png" href=/images/avatar-anime.png /><meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#f3ebdd">
 	
 	<meta itemprop="name" content="istio/envoy流量控制问题">
 	<meta itemprop="description" content="最近在调研istio，很重要的一点是想利用istio金丝雀发布时精细的流量控制。我们知道在k8s的金丝雀发布一般是通过label来控制，如果需要灰度1%的流量，那么总共需要100个pod。具体可以参考这篇文章。而istio则可以通过VirtualService来做流量控制，具体可以参考官方文档。
@@ -37,7 +38,7 @@ istio流量控制 流量拆分具体案例参考官方例子采用istio部署以
 istio流量控制 流量拆分具体案例参考官方例子采用istio部署以后，部署VirutalService配置如下
 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 apiVersion: networking.istio.io/v1alpha3 kind: VirtualService metadata: name: reporter-vs namespace: istio spec: hosts: - reporter http: - route: - destination: host: reporter subset: v1 weight: 90 - destination: host: reporter subset: v2 weight: 10 --- apiVersion: networking.istio.io/v1alpha3 kind: DestinationRule metadata: name: reporter namespace: istio spec: host: reporter subsets: - name: v1 labels: version: v1 - name: v2 labels: version: v2 一开始90%的流量导向v1，10%的流量导向v2，测试正常。 修改VirutalService，10%流量到v1，90%的流量到v2，测试发现和修改前没有变化。 后来delete了api-gateway的pod重新拉起pod，发现VirutalService生效了。后面多次测试发现确实需要重新连接流量才会生效。">
 <link rel="stylesheet" type="text/css" media="screen" href="/css/normalize.css" />
-	<link rel="stylesheet" type="text/css" media="screen" href="/css/main.css" />
+	<link rel="stylesheet" type="text/css" media="screen" href="/css/main.css?v=8" />
 
         <link id="dark-scheme" rel="stylesheet" type="text/css" href="/css/dark.css" />
 
