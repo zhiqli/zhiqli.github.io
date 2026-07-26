@@ -61,7 +61,7 @@ spinnaker 可谓功能最全最为成熟支持多云，也相对复杂，是java
 在代码仓库中提供如下结构的kustomize目录。
 1 2 3 4 5 6 7 8 9 10 ├── kustomize │ ├── base │ │ ├── deployment.yaml │ │ ├── kustomization.yaml │ ├── canary │ │ ├── kustomization.yaml │ │ └── resource-patch.yaml │ └── prod │ ├── kustomization.yaml │ └── resource-patch.yaml base/deployment.yaml就是一个普通的deployment base/kustomization.yaml 1 2 3 4 5 apiVersion: kustomize.config.k8s.io/v1beta1 kind: Kustomization resources: - deployment.yaml canary/kustomization.yaml 1 2 3 4 5 6 7 8 9 10 11 bases: - ../base nameSuffix: -canary-v2	// 新版本deploy name suffix，实际上在base中提供service.yaml，每次也会创建新的service，也就是说实现了蓝绿发布了？ commonLabels: version: v2	// 新版本tag canary: &#34;true&#34; patchesStrategicMerge: - resource-patch.yaml	// 由于kubectl中的kustomize不支持replica 所以通过patch来控制replicas，在新版本的kustomize只修改replicas count 可以不用patch方式。 images: - name: gitlab.cn/argo/argo-demo newTag: v2 // 灰度版本tag canary/resource-patch.yaml 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 apiVersion: extensions/v1beta1 kind: Deployment metadata: labels: app: argo-demo name: argo-demo namespace: my-argo spec: replicas: 0	// 先建一个空的deploy template: spec: containers: - name: argo-demo resources:	// 其他内容通过kustomize也可以添加 requests: memory: &#34;64Mi&#34; cpu: &#34;250m&#34; limits: memory: &#34;64Mi&#34; cpu: &#34;250m&#34; prod中除了replica和label其他和canary中没有区别 接下来是灰度过程">
 <link rel="stylesheet" type="text/css" media="screen" href="/css/normalize.css" />
-	<link rel="stylesheet" type="text/css" media="screen" href="/css/main.css?v=8" />
+	<link rel="stylesheet" type="text/css" media="screen" href="/css/main.css?v=20" />
 
         <link id="dark-scheme" rel="stylesheet" type="text/css" href="/css/dark.css" />
 
@@ -71,7 +71,7 @@ spinnaker 可谓功能最全最为成熟支持多云，也相对复杂，是java
 </head>
 
 
-<body>
+<body class="article-page">
 
 
 	
@@ -95,25 +95,49 @@ spinnaker 可谓功能最全最为成熟支持多云，也相对复杂，是java
 		<ul class="flat">
 			
 			
+			
+			
+			
+			
 			<li>
 				<a href="/" >首页</a>
 			</li>
 			
+			
+			
+			
+			
 			<li>
-				<a href="/posts" >文章</a>
+				<a href="/posts" class="active" aria-current="page">文章</a>
 			</li>
+			
+			
+			
+			
 			
 			<li>
 				<a href="/weekly" >周记</a>
 			</li>
 			
+			
+			
+			
+			
 			<li>
 				<a href="/running" >跑步</a>
 			</li>
 			
+			
+			
+			
+			
 			<li>
 				<a href="/reading" >读书</a>
 			</li>
+			
+			
+			
+			
 			
 			<li>
 				<a href="/about" >关于</a>
@@ -415,7 +439,7 @@ spinnaker 可谓功能最全最为成熟支持多云，也相对复杂，是java
 
 	<div class="footer wrapper">
 	<nav class="nav">
-		<div>2019  © Copyright zhiqli </div>
+		<div>2026  © Copyright zhiqli </div>
 		
 	</nav>
 </div><script>feather.replace()</script>

@@ -36,7 +36,7 @@ cgo简单调用 在go中如果要调用C接口，要采用cgo来实现。比如�
 cgo简单调用 在go中如果要调用C接口，要采用cgo来实现。比如下面的代码。
 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 package main /* #include &lt;stdio.h&gt; int add(int a, int b) { return a &#43; b } #cgo CFLAGS: -g */ import &#34;C&#34; func main() { sum := C.add(C.int(1), C.int(1)) } 如果要使用cgo，在go源文件中必须加入import “C&#34;来标识，用于导入C实现的代码，而C源码则在import “C”上面以注释的方式加入。导入以后C源码可以在go代码中直接调用只要在函数、类型以C.开头即可。这里需要注意的一点是C代码和import “C”之间不能有空行">
 <link rel="stylesheet" type="text/css" media="screen" href="/css/normalize.css" />
-	<link rel="stylesheet" type="text/css" media="screen" href="/css/main.css?v=8" />
+	<link rel="stylesheet" type="text/css" media="screen" href="/css/main.css?v=20" />
 
         <link id="dark-scheme" rel="stylesheet" type="text/css" href="/css/dark.css" />
 
@@ -46,7 +46,7 @@ cgo简单调用 在go中如果要调用C接口，要采用cgo来实现。比如�
 </head>
 
 
-<body>
+<body class="article-page">
 
 
 	
@@ -70,25 +70,49 @@ cgo简单调用 在go中如果要调用C接口，要采用cgo来实现。比如�
 		<ul class="flat">
 			
 			
+			
+			
+			
+			
 			<li>
 				<a href="/" >首页</a>
 			</li>
 			
+			
+			
+			
+			
 			<li>
-				<a href="/posts" >文章</a>
+				<a href="/posts" class="active" aria-current="page">文章</a>
 			</li>
+			
+			
+			
+			
 			
 			<li>
 				<a href="/weekly" >周记</a>
 			</li>
 			
+			
+			
+			
+			
 			<li>
 				<a href="/running" >跑步</a>
 			</li>
 			
+			
+			
+			
+			
 			<li>
 				<a href="/reading" >读书</a>
 			</li>
+			
+			
+			
+			
 			
 			<li>
 				<a href="/about" >关于</a>
@@ -401,7 +425,7 @@ cgo简单调用 在go中如果要调用C接口，要采用cgo来实现。比如�
 
 	<div class="footer wrapper">
 	<nav class="nav">
-		<div>2019  © Copyright zhiqli </div>
+		<div>2026  © Copyright zhiqli </div>
 		
 	</nav>
 </div><script>feather.replace()</script>

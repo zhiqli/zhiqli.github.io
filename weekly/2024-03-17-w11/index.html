@@ -34,7 +34,7 @@
 字幕转换成 PDF 原理很简单，默认下下来的字幕格式是 vtt，从内容可以看到
 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 WEBVTT Kind: captions Language: en 00:00:00.080 --&gt; 00:00:01.829 align:start position:0% hello&lt;00:00:00.359&gt;&lt;c&gt; welcome&lt;/c&gt;&lt;00:00:00.640&gt;&lt;c&gt; back&lt;/c&gt;&lt;00:00:00.799&gt;&lt;c&gt; to&lt;/c&gt;&lt;00:00:01.040&gt;&lt;c&gt; Luke&#39;s&lt;/c&gt;&lt;00:00:01.400&gt;&lt;c&gt; English&lt;/c&gt; 00:00:01.829 --&gt; 00:00:01.839 align:start position:0% hello welcome back to Luke&#39;s English 00:00:01.839 --&gt; 00:00:04.110 align:start position:0% hello welcome back to Luke&#39;s English podcast&lt;00:00:02.360&gt;&lt;c&gt; in&lt;/c&gt;&lt;00:00:02.520&gt;&lt;c&gt; this&lt;/c&gt;&lt;00:00:02.720&gt;&lt;c&gt; episode&lt;/c&gt;&lt;00:00:03.560&gt;&lt;c&gt; I&#39;m&lt;/c&gt;&lt;00:00:03.719&gt;&lt;c&gt; going&lt;/c&gt;&lt;00:00:03.879&gt;&lt;c&gt; to&lt;/c&gt; 包含一个头文件，这三行不管它。内容部分包括 时间轴内容 带有样式的内容 代码逻辑很简单，这两行内容是我不需要的，通过正则过滤匹配这两类规则的内容即可。最后输出 PDF 文件。 以下是代码：">
 <link rel="stylesheet" type="text/css" media="screen" href="/css/normalize.css" />
-	<link rel="stylesheet" type="text/css" media="screen" href="/css/main.css?v=8" />
+	<link rel="stylesheet" type="text/css" media="screen" href="/css/main.css?v=20" />
 
         <link id="dark-scheme" rel="stylesheet" type="text/css" href="/css/dark.css" />
 
@@ -44,7 +44,7 @@
 </head>
 
 
-<body>
+<body class="article-page">
 
 
 	
@@ -68,25 +68,49 @@
 		<ul class="flat">
 			
 			
+			
+			
+			
+			
 			<li>
 				<a href="/" >首页</a>
 			</li>
+			
+			
+			
+			
 			
 			<li>
 				<a href="/posts" >文章</a>
 			</li>
 			
+			
+			
+			
+			
 			<li>
-				<a href="/weekly" >周记</a>
+				<a href="/weekly" class="active" aria-current="page">周记</a>
 			</li>
+			
+			
+			
+			
 			
 			<li>
 				<a href="/running" >跑步</a>
 			</li>
 			
+			
+			
+			
+			
 			<li>
 				<a href="/reading" >读书</a>
 			</li>
+			
+			
+			
+			
 			
 			<li>
 				<a href="/about" >关于</a>
@@ -361,7 +385,7 @@
 
 	<div class="footer wrapper">
 	<nav class="nav">
-		<div>2024  © Copyright zhiqli </div>
+		<div>2026  © Copyright zhiqli </div>
 		
 	</nav>
 </div><script>feather.replace()</script>
