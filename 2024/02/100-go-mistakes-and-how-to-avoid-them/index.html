@@ -31,9 +31,9 @@
 第二章 Code and project organizatiion 1. Unintended variable shadowing 当函数返回多个变量时，语句块内通过:=赋值的变量容易把外部的全局同名变量shadow掉。比如 1 2 3 4 5 6 7 var client *http.Client if xxx {[]() client, err := foo() } else { client, err := bar() } // use client shadow的问题可以通过golangci-lint来发现规避。
 2. Unnecessary nested code 没必要的嵌套主要是指我们在if else 分支的时候有时候可以提前返回，而不是一直深度嵌套下去，这样不好维护。如 1 2 3 4 5 6 7 8 9 10 11 12 13 func foo() { if xxx { if yyy { fxxx() } else { bbb return } } else { aaa return } } 上面的代码修改成下面的样子只有一层嵌套对于后续的维护会清晰很多，有时候也可以用continue来代替return。总之就是提前返回">
 <link rel="stylesheet" type="text/css" media="screen" href="/css/normalize.css" />
-	<link rel="stylesheet" type="text/css" media="screen" href="/css/main.css?v=20" />
+	<link rel="stylesheet" type="text/css" media="screen" href="/css/main.css?v=26" />
 
-        <link id="dark-scheme" rel="stylesheet" type="text/css" href="/css/dark.css" />
+        <link id="dark-scheme" rel="stylesheet" type="text/css" href="/css/dark.css?v=26" />
 
 	<script src="/js/feather.min.js"></script>
 	
@@ -94,7 +94,7 @@
 			
 			
 			<li>
-				<a href="/running" >跑步</a>
+				<a href="/running" >运动</a>
 			</li>
 			
 			

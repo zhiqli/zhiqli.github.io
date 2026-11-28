@@ -32,9 +32,9 @@
 配置 在文档中没有提及抓取收集应用程序metrics，这个描述是在FAQ中，Istio / Metrics and Logs FAQ。在install/kubernetes/istio-demo.yaml或install/kubernetes/istio-demo-auth.yaml的prometheus ConfigMap配置中有两个job
 1 2 3 4 5 6 7 - job_name: &#39;kubernetes-pods&#39; kubernetes_sd_configs: - role: pod ..... - job_name: &#39;kubernetes-pods-istio-secure&#39; scheme: https 在没有启用mutual TLS 的环境中，job kubernetes-pods会从 Pod 中收集应用的metric。如果 Istio 启用了mutual TLS，就由job kubernetes-pods-istio-secure完成应用metric的收集工作。 这两个job都需要在pod yaml中添加annotations">
 <link rel="stylesheet" type="text/css" media="screen" href="/css/normalize.css" />
-	<link rel="stylesheet" type="text/css" media="screen" href="/css/main.css?v=20" />
+	<link rel="stylesheet" type="text/css" media="screen" href="/css/main.css?v=26" />
 
-        <link id="dark-scheme" rel="stylesheet" type="text/css" href="/css/dark.css" />
+        <link id="dark-scheme" rel="stylesheet" type="text/css" href="/css/dark.css?v=26" />
 
 	<script src="/js/feather.min.js"></script>
 	
@@ -95,7 +95,7 @@
 			
 			
 			<li>
-				<a href="/running" >跑步</a>
+				<a href="/running" >运动</a>
 			</li>
 			
 			

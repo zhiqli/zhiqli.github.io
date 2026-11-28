@@ -29,9 +29,9 @@
 	<meta name="twitter:description" content="grpc转换为http对外服务 grpc支持将协议转换成http对外服务，数据通过post json提交 相对于普通的grpc服务，只需要在定义pb时稍作修改即可
 1 2 3 4 5 6 7 8 9 10 11 12 13 syntax = &#34;proto3&#34;; package helloworld; import &#34;google/api/annotations.proto&#34;; service srv { rpc Say(HelloReq) returns (HelloResp){ option (google.api.http) = { post: &#34;/say/hello&#34; body: &#34;*&#34; }; } } 调用:curl -X POST http://127.0.0.1:8080/say/hello -d {} 相对于普通pb多了 import &#34;google/api/annotations.proto&#34;;">
 <link rel="stylesheet" type="text/css" media="screen" href="/css/normalize.css" />
-	<link rel="stylesheet" type="text/css" media="screen" href="/css/main.css?v=20" />
+	<link rel="stylesheet" type="text/css" media="screen" href="/css/main.css?v=26" />
 
-        <link id="dark-scheme" rel="stylesheet" type="text/css" href="/css/dark.css" />
+        <link id="dark-scheme" rel="stylesheet" type="text/css" href="/css/dark.css?v=26" />
 
 	<script src="/js/feather.min.js"></script>
 	
@@ -92,7 +92,7 @@
 			
 			
 			<li>
-				<a href="/running" >跑步</a>
+				<a href="/running" >运动</a>
 			</li>
 			
 			
