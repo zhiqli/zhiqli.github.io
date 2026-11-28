@@ -68,9 +68,9 @@ $ sudo ethtool -K eth0 tso on // 开启tso
 TCP协议结构 source port destination port:源端口和目标端口，注意不包括IP是因为这是上一层IP层的事情，这一层（传输层）只负责找到对应的端口，即应用程序。 sequence number：用来标记包的顺序。一个TCP包最多能传1460字节，对于超出的包，需要分片，为了保证对端收到的包是顺序完整的，需要通过seq num来重新组装数据包。值是本报文段所发送的数据的第一个字节的序号。 acknowledgment number：由于tcp是可靠的传输，发送端需要确认对端是否收到包，所以需要ack num来确认，如果没有收到，则会启动重传机制。ack num是期望收到对方的下一个报文段的数据的第一个字节的序号 header：由于tcp header有可选字段，所以长度不定。所以需要这个值作为offset来表示tcp头有多大。 reserved：保留字段，应填为0. Tag位： URG：为1表示有应急指针 ACK：除SYN包外都为1，确认应答字段有效 PSH：为1表明将接受的数据立即传给上层协议，0则先进行缓存 RST：为1表示强制断开连接要求对方重置连接 SYN：为1表示建立连接，发送方向对方发送建立连接的请求 FIN：为1表示结束连接，告知对方要中断连接 Window：滑动窗口值，告知对端，当前能接收的最大字节数，进行流量控制 CheckSum：校验和，由发送端填充，接收端对TCP报文段执行CRC算法以检验TCP报文段在传输过程中是否被篡改。注意，这个校验不仅包括TCP头部，也包括数据部分。 Urgent Pointer：紧急数据指针，紧急数据指的是发送端告诉接收端，这个数据是非常紧急的，请优先读取，多用于中断。 Options：扩展使用，不定长，但最长不超过40字节 可靠性 TCP被称为可靠的传输协议，所谓的可靠其实是相对UDP的不可靠而言。不是保证数据一定被对方接收。而是提供数据的可靠传递以及故障的可靠通知。
 从TCP头中的几个字段来解释为什么TCP是可靠的。">
 <link rel="stylesheet" type="text/css" media="screen" href="/css/normalize.css" />
-	<link rel="stylesheet" type="text/css" media="screen" href="/css/main.css?v=26" />
+	<link rel="stylesheet" type="text/css" media="screen" href="/css/main.css?v=27" />
 
-        <link id="dark-scheme" rel="stylesheet" type="text/css" href="/css/dark.css?v=26" />
+        <link id="dark-scheme" rel="stylesheet" type="text/css" href="/css/dark.css?v=27" />
 
 	<script src="/js/feather.min.js"></script>
 	

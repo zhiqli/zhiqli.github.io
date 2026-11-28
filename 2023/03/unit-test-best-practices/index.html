@@ -94,9 +94,9 @@ Arrange： 组织初始化一些参数和依赖。 Act： 执行被测试函数�
 单元测试最好遵循单一职责原则，确保测试简单、快速、易于理解，以下是一些实践建议：
 如果一个测试包含多个行为，请重构成多个单独的测试。 避免在测试中使用if语句，保证测试步骤简单、串行。 Arrange部分通常是最大的，但过大也会影响可读性，可以将比较复杂的对象初始化和数据构造抽取为函数。 Act部分通常只有一行代码，即被测试函数的调用。 Assert部分应该针对被测试函数的每个行为进行断言，因为单元测试是测试行为而不是代码，而一个函数可能有多个行为，所以Assert可能会有多个。 如果存在第三方资源（如数据库）的依赖，可以在集成测试中使用Teardown阶段释放资源，单元测试一般不需要考虑此类情况，因为单元测试不会有太多第三方依赖。 单元测试的四大支柱特性 这是本书中最核心的内容，一个好的单元测试应该具备以下四个特性，Protection against regressions（防止回归），Resistance to refactoring（抵御重构），Fast feedback（快速反馈），Maintainability（可维护性）。">
 <link rel="stylesheet" type="text/css" media="screen" href="/css/normalize.css" />
-	<link rel="stylesheet" type="text/css" media="screen" href="/css/main.css?v=26" />
+	<link rel="stylesheet" type="text/css" media="screen" href="/css/main.css?v=27" />
 
-        <link id="dark-scheme" rel="stylesheet" type="text/css" href="/css/dark.css?v=26" />
+        <link id="dark-scheme" rel="stylesheet" type="text/css" href="/css/dark.css?v=27" />
 
 	<script src="/js/feather.min.js"></script>
 	
